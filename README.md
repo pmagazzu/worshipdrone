@@ -1,33 +1,75 @@
 # Ambient Drone Generator
 
-A GitHub-ready React + TypeScript + Vite web app for creating worship-friendly ambient drone pads in the browser.
+A React + TypeScript + Vite worship drone instrument with multi-layer synthesis, deep modulation, and expanded spatial FX.
 
-## Features
+## Feature Highlights
 
-- Web Audio API engine in `src/audio/engine.ts`
-- Layered oscillators per voice, including:
-  - sine (required)
-  - triangle
-  - sawtooth
-- Auto-generated in-key voices using worship-safe intervals
-- Long attack/release envelopes for smooth evolving pads
-- Convolution reverb with wet/dry mix control
-- Optional shimmer-like octave-up layer
-- Preset scenes:
+### Layers + Mixer
+
+- 4 independent drone layers (minimum baseline)
+- Per-layer controls:
+  - waveform (`sine`, `triangle`, `sawtooth`, `square`)
+  - level
+  - pan
+  - octave offset
+  - detune
+  - filter cutoff
+  - filter resonance
+  - attack
+  - release
+  - drift rate + drift amount
+- Per-layer mute / solo buttons
+
+### Modulation
+
+- Global LFO with waveform, rate, depth
+- LFO destination amounts for:
+  - filter cutoff movement
+  - pan movement
+  - pitch fine drift
+  - amplitude tremolo
+- Slow evolving movement/random walk controls (`movementRate`, `movementAmount`)
+
+### FX
+
+- Delay section:
+  - time
+  - feedback
+  - mix
+  - ping-pong/stereo width behavior
+- Reverb section:
+  - size
+  - decay
+  - damping/tone behavior
+  - pre-delay
+  - mix
+- Shimmer retained and expanded:
+  - shimmer amount
+  - shimmer tone
+
+### Master
+
+- EQ-style tone shaping:
+  - highpass
+  - lowpass
+  - tilt (low-vs-high balance)
+- Stereo width control
+- Limiter/safety stage before output
+- Master safety gain control
+
+### UX + Presets
+
+- Reliable Start/Stop transport with `AudioContext.resume()` handling
+- Sectioned UI: **Presets**, **Layers**, **Mod**, **FX**, **Master**
+- 8 presets included:
   - Prayer
   - Build
   - Soak
   - Dark
-- Modern, responsive UI controls for:
-  - Root note
-  - Scale
-  - Density
-  - Shimmer amount
-  - Drift
-  - Filter cutoff
-  - Reverb mix
-  - Master volume
-- Start/Stop transport with proper `AudioContext.resume()` handling
+  - Radiance
+  - Cathedral
+  - Midnight
+  - Ascend
 
 ## Tech Stack
 
@@ -52,45 +94,23 @@ Open the local URL shown in terminal (typically `http://localhost:5173`).
 - `npm run preview` – preview production build locally
 - `npm run lint` – run ESLint
 
-## Deploying to GitHub Pages
-
-Simple option:
-
-1. Build the app:
-   ```bash
-   npm run build
-   ```
-2. Deploy `dist/` using your preferred method:
-   - `gh-pages` package
-   - GitHub Actions workflow
-   - manual upload for static hosting
-
-Recommended Vite tweaks for Pages:
-
-- In `vite.config.ts`, set:
-  ```ts
-  export default defineConfig({
-    base: '/ambient-drone-generator/',
-  });
-  ```
-  (Use your repository name as the base path.)
-
-- Ensure your deployment action publishes the `dist` folder.
-
 ## Project Structure
 
 ```text
 src/
   audio/
-    engine.ts      # Web Audio synth + scheduler
-  App.tsx          # UI and transport controls
-  App.css          # Styling
+    engine.ts      # Multi-layer synth engine, modulation, FX graph, limiter
+  App.tsx          # Full control surface + presets
+  App.css          # Sectioned UI styling
 ```
 
-## Notes
+## Usage Notes
 
-- Browser autoplay policies require a user gesture before audio can start.
-- The Start button handles this by resuming the `AudioContext` on click.
+- Start with the **Prayer** preset for balanced headroom.
+- Increase `density` before pushing individual layer levels hard.
+- If things get too bright, lower shimmer tone and reduce master tilt.
+- For wider ambient space, raise delay width and master stereo width gradually.
+- Keep output safe by leaving a little room on master volume.
 
 ## License
 
